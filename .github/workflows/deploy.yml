@@ -51,4 +51,4 @@ jobs:
         run: |
           curl -fsS -X POST \
             -H "Authorization: Bearer $COOLIFY_TOKEN" \
-            "https://coolify.wired.rs/api/v1/deploy?uuid=slptddniemxprvvxciargwwu&force=true"
+            "https://coolify.wired.rs/api/v1/deploy?uuid=pznixe44w7u6wp0wcbe3ebpt&force=true"
