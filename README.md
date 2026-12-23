@@ -1,72 +1,59 @@
-# wired.rs — Wired Layer Co.
+# wired.rs
 
-Hub da **Wired Layer Co.**: a porta de entrada para as ferramentas e para o
-portfólio, no conceito "pilha de camadas" com estética *Serial Experiments Lain*
-(CRT, fósforo, glitch e rede wireframe).
+The website of **Wired Layer Co.**, a one-person software studio in Curitiba.
 
-**→ https://wired.rs**
+The page is one print. Scrolling separates its plates and puts them back. Cobalt, warm paper
+and near-black ink, lowercase type, and a Serial Experiments Lain undertow.
 
-## Camadas
+Static HTML, CSS and JavaScript: no build step, no framework, no CDN, no runtime dependencies.
 
-| Camada | Ferramenta |
-|---|---|
-| L0 | [boxdgrid](https://boxdgrid.wired.rs/) — colagem de filmes do Letterboxd |
-| L1 | [songhunter](https://songhunter.wired.rs/) — identificação de músicas por link |
-| L2 | [downloadanyvideo](https://downloadanyvideo.wired.rs/) — baixe vídeos de qualquer link |
-| L3 | [portfolio](https://portfolio.wired.rs/) — serviços, projetos e contato |
-| L4 | [leads](https://leads.wired.rs/) — prospecção e inteligência comercial |
-
-## Idiomas
-
-Inglês é o padrão; o seletor `[EN] / PT` no HUD alterna para português e a
-preferência fica no `localStorage`. Os textos estão em `i18n.js` (`DICIONARIO`,
-chaves `en` e `pt`).
-
-## Protocolo 7 (easter egg)
-
-Digite `lain` em qualquer lugar da página. O slot `seq:` do HUD preenche letra a
-letra e o site entra em modo Protocol 7: paleta vermelha, glitch e o aviso
-"Close the world. Open the next.". **ESC** (ou um clique) volta ao normal.
-
-## Estrutura
-
-```
-wired-rs/
-├── index.html            # página (EN padrão)
-├── i18n.js               # dicionário EN/PT e troca de idioma
-├── styles.css            # CRT, HUD, camadas, protocolo 7
-├── script.js             # rede wireframe, relógio, glitch, easter egg
-├── favicon.ico           # 16/32/48
-├── favicon-32.png
-├── apple-touch-icon.png
-└── icon-512.png
-```
-
-## Rodar localmente
+## Run locally
 
 ```bash
 uv run python -m http.server 3320
 ```
 
-Acesse `http://localhost:3320`.
+Open `http://localhost:3320`.
 
-## Deploy (CI/CD)
+## Structure
 
-Cada push na `main` dispara `.github/workflows/deploy.yml`, que entra por SSH na
-VPS (`tools-vps`) e executa o script `/usr/local/bin/deploy-wired-rs`. A chave do
-Actions tem **forced command**: só consegue rodar esse script, que faz
-`git fetch` + `git reset --hard origin/main` no clone `/home/ubuntu/wired-rs`.
-O Nginx serve esse diretório direto (sem build, sem container).
+```
+index.html            markup, metadata and the pre-paint language script
+css/base.css          tokens, header and menu, the picture, method
+css/sections.css      standard, manifesto, contact, footer
+css/protocol.css      protocol 7
+js/i18n.js            EN and PT dictionaries and the language switch
+js/core.js            helpers, the scroll loop and anchor positions
+js/*.js               one file per part of the page
+assets/               images, fonts and the art direction notes
+Dockerfile            nginx serving the repository as it is
+```
 
-### Secrets (Settings → Secrets and variables → Actions)
+## Behaviour
 
-| Secret | Valor |
-|---|---|
-| `DEPLOY_HOST` | `<DEPLOY_HOST>` |
-| `DEPLOY_USER` | `ubuntu` |
-| `DEPLOY_SSH_KEY` | chave privada ed25519 com forced command na VPS |
-| `DEPLOY_KNOWN_HOSTS` | saída de `ssh-keyscan -H <DEPLOY_HOST>` |
+- **Language**: English by default, Portuguese through the `en` / `pt` switch. The choice is
+  kept in `localStorage` under `wired-rs:lang`. Both dictionaries in `js/i18n.js` must hold
+  the same keys.
+- **Motion**: with `prefers-reduced-motion` or without JavaScript the page is a composed
+  static document.
+- **Scroll loop**: it sleeps when nothing moves. A scene that animates returns `true` from
+  `draw`, and anything that changes what a scene reads calls `WIRED.wake()`.
+- **Anchors**: `method`, `standard`, `manifesto` and `contact`. A scene declares where a
+  section is settled with `WIRED.anchor(id, fn)`. Links to the previous Portuguese anchors
+  are redirected.
+- **Protocol 7**: type `lain`, or use the line "you are connected". Esc, a click or the
+  button returns.
 
-## Licença
+## Deploy
 
-© Wired Layer Co. Todos os direitos reservados.
+A push to `main` (Markdown-only changes excluded) runs `.github/workflows/deploy.yml`:
+
+1. GitHub Actions builds the container image from the `Dockerfile`.
+2. The image is pushed to GitHub Container Registry, tagged `latest` and with the commit SHA.
+3. The workflow asks Coolify to deploy it.
+
+The workflow reads the `GHCR_TOKEN` and `COOLIFY_TOKEN` repository secrets.
+
+## License
+
+© Wired Layer Co. All rights reserved.

@@ -1,0 +1,124 @@
+/* ---------- 6. standard ---------- */
+/* static page: the title beside the average, then the fifteen prints it is made of */
+.standard, .plaza { scroll-margin-top: var(--header-h); }
+.standard { position: relative; padding: calc(var(--header-h) + 8vh) 0 0; }
+.standard-anchor { position: absolute; left: 0; top: 0; }
+.standard-copy { padding: 0 var(--margin); }
+.standard-copy .title { max-width: 5.6em; }
+.standard-copy .body-text { margin-top: 1.4em; }
+.standard-closing {
+  margin-top: 1.6em; font-size: clamp(1.25rem, 2vw, 2.3rem); font-weight: 800;
+  line-height: 1.12; letter-spacing: -0.045em;
+}
+.prints-average { width: calc(100% - 2 * var(--margin)); margin: 6vh var(--margin); }
+.prints-grid { width: 100%; }
+@media (min-aspect-ratio: 1/1) {
+  html:not(.motion) .standard-copy { position: absolute; width: 48vw; }
+  html:not(.motion) .prints-average { width: 40vw; margin: 0 5vw 12vh auto; }
+}
+
+.motion .standard { height: 190vh; padding: 0; }
+.motion .standard-anchor { top: auto; bottom: 100vh; bottom: 100svh; }
+.motion .standard-view { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; }
+.motion .standard-copy { opacity: 0; position: absolute; left: 0; top: 0; bottom: 0; width: 47vw; padding: calc(var(--header-h) + 7vh) 0 7vh var(--margin); display: flex; flex-direction: column; align-items: flex-start; }
+.motion .standard-copy .title { margin-top: auto; }
+.motion .standard-closing { margin-top: auto; }
+.motion .prints { position: absolute; inset: 0; }
+.motion .prints img { display: none; }
+.print {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity;
+  background: url("../assets/tanks.webp") no-repeat; background-size: 500% 300%;
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px #b9b7b0;
+}
+@media (max-aspect-ratio: 1/1) {
+  .motion .standard { height: 170vh; }
+  .motion .standard-copy { top: auto; bottom: 0; width: auto; right: 0; padding: 0 var(--margin) 32px; display: block; }
+  .motion .standard-closing { margin-top: 1em; }
+}
+
+/* ---------- 7. manifesto ---------- */
+.plaza {
+  position: relative; height: 44vw; min-height: 390px; overflow: hidden;
+  container-type: size; color: var(--paper);
+  background: linear-gradient(#1b3fd3, #1f45e0 55%, #2b53ec);
+}
+.plaza-art, .quote { --p: max(100cqw / 1672, 0.52px); }
+.plaza-art {
+  position: absolute; right: 0; bottom: 0; width: calc(1672 * var(--p)); height: calc(785 * var(--p));
+  background: url("../assets/plaza.webp") 0 0 / 100% 100% no-repeat;
+}
+/* the wall takes a sliver off the baseline: enough to stand behind it, not enough to misread */
+.quote { position: absolute; left: var(--margin); bottom: calc(194 * var(--p)); font-size: 15.2cqw; line-height: 1; }
+.quote:lang(pt) { font-size: 14.8cqw; }
+.quote blockquote > * { display: block; white-space: nowrap; }
+.quote span { font-size: 0.42em; font-weight: 250; letter-spacing: -0.05em; margin-left: 0.02em; }
+.quote b { letter-spacing: -0.065em; }
+.statement { padding: 10vh var(--margin) 12vh; display: grid; grid-template-columns: 1fr auto; gap: 32px var(--margin); }
+.quote-source { display: grid; align-content: start; gap: 2px; padding-top: 0.5em; font-weight: 500; letter-spacing: -0.01em; }
+.statement-text {
+  max-width: 23em; margin-right: 5vw;
+  font-size: clamp(1.45rem, 2.7vw, 3.1rem); font-weight: 300; line-height: 1.26; letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+@media (max-aspect-ratio: 1/1) {
+  .plaza { height: 106vw; min-height: 0; }
+  .plaza-art, .quote { --p: calc(100cqw / 1000); }
+  .plaza-art { right: calc(-232 * var(--p)); }
+  .quote, .quote:lang(pt) { font-size: 16.4cqw; bottom: calc(226 * var(--p)); }
+  .quote blockquote span { white-space: normal; width: 5.4em; font-size: 0.86em; line-height: 0.98; margin-bottom: 0.12em; }
+  .quote:lang(pt) blockquote span { width: 7.4em; font-size: 0.74em; }
+  .statement { grid-template-columns: 1fr; padding-top: 24px; padding-bottom: 7vh; gap: 40px; }
+  .statement-text { margin: 0; }
+}
+
+/* ---------- 8. contact ---------- */
+.contact { position: relative; overflow: hidden; min-height: calc(100vh - var(--footer-h)); min-height: calc(100svh - var(--footer-h)); padding: calc(var(--header-h) + 5vh) var(--margin) 32px; }
+.contact-title { font-size: clamp(2.6rem, min(12.6vw, 19.5vh), 15rem); font-weight: 250; line-height: 0.92; letter-spacing: -0.065em; max-width: 6.2em; }
+.contact-title:lang(pt) { max-width: 7.4em; }
+.contact-title b { white-space: nowrap; }
+/* one row: the button, the shadow that reaches it, the walker who casts it.
+   the shadow fills what is left, and the walker is sized from the shadow. */
+.contact-row { position: relative; display: flex; align-items: flex-start; margin-top: clamp(20px, 6vh, 72px); padding-right: 11vw; }
+.contact-row .button { position: relative; z-index: 1; flex: none; }
+.walker { position: relative; flex: 1; margin: 22px 0 0 -6px; }
+.shadow { display: block; width: 100%; height: auto; overflow: visible; fill: var(--ink); transform-origin: 100% 100%; }
+.shadow-tall { display: none; }
+.walker img { position: absolute; bottom: -0.3%; right: -4.25%; width: 9.03%; }
+.contact-end { position: absolute; left: 0; bottom: -0.7em; }
+.connected {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: clamp(1.25rem, 2vw, 2.3rem); font-weight: 300; letter-spacing: -0.045em;
+}
+.connected:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+@media (max-aspect-ratio: 1/1) {
+  .contact { padding: calc(var(--header-h) + 28px) var(--margin) 20px; }
+  .contact-end { position: static; padding-top: 28px; }
+  .contact-title { font-size: 18.4vw; max-width: none; }
+  .contact-row { display: block; padding: 0; margin-top: 44px; }
+  .contact-row .button { font-size: min(1rem, 4.1vw); padding: 0 20px 2px; }
+  .walker { width: 76vw; margin: -4px 0 0 5vw; }
+  .shadow-wide { display: none; }
+  .shadow-tall { display: block; }
+  .walker img { width: 22.77%; right: -10.70%; }
+}
+
+/* ---------- 9. footer ---------- */
+/* one line on wide screens: --footer-h tells the contact section how much to leave for it */
+.footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 36px;
+  min-height: var(--footer-h); padding: 16px var(--margin); font-size: 0.88rem; letter-spacing: -0.01em;
+}
+.footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+.footer-brand, .footer-contact, .footer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.footer-brand .ja, .footer-contact span, .footer-line { color: var(--muted); }
+.footer-contact { order: 3; }
+.footer-line { order: 2; column-gap: 28px; }
+@media (max-width: 1100px) {
+  .footer-line { order: 4; width: 100%; }
+}
+@media (max-width: 719px) {
+  .footer { display: block; padding-block: 14px; line-height: 1.4; }
+  .footer-line { display: block; margin-top: 6px; }
+  .footer-line span { display: block; }
+}

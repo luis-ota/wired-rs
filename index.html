@@ -7,7 +7,7 @@
   <meta name="description" content="wired layer co. · tools, custom software, and infrastructure. present day, present time.">
   <meta name="author" content="wired layer co.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#1f45e0">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://wired.rs/">
 
@@ -18,7 +18,10 @@
   <meta property="og:description" content="tools, custom software, and infrastructure. present day, present time.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:image" content="https://wired.rs/icon-512.png">
+  <meta property="og:image" content="https://wired.rs/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
   {
@@ -53,211 +56,187 @@
           document.documentElement.setAttribute("data-lang", "pt");
         }
       } catch (e) {}
+      document.documentElement.classList.add("js");
+      // "motion" switches the composed static page into the scroll-driven one
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/editorial-stairway.webp">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin-wght.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/architecture-wide.webp" media="(min-aspect-ratio: 7/10)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/architecture-tall.webp" media="(max-aspect-ratio: 7/10)" fetchpriority="high">
+  <link rel="stylesheet" href="css/base.css?v=13">
+  <link rel="stylesheet" href="css/sections.css?v=13">
+  <link rel="stylesheet" href="css/protocol.css?v=13">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body id="topo">
+<body id="top">
 
-  <a class="pular" href="#conteudo" data-i18n="pular">skip to content</a>
+  <a class="skip" href="#content" data-i18n="skip">skip to content</a>
 
-  <header class="cabeca">
-    <div class="limite cabeca-linha">
-      <a class="marca" href="#topo"><span class="marca-selo" aria-hidden="true">w</span> wired layer co.</a>
-      <nav class="nav" aria-label="sections">
-        <a href="#processo" data-nav="processo"><span data-i18n="nav.processo">method</span></a>
-        <a href="#formato" data-nav="formato"><span data-i18n="nav.formato">standard</span></a>
-        <a href="#manifesto" data-nav="manifesto"><span data-i18n="nav.manifesto">manifesto</span></a>
-        <a href="#contato" data-nav="contato"><span data-i18n="nav.contato">contact</span></a>
-      </nav>
-      <span class="hud-dados" aria-hidden="true">
-        <span class="hud-item" id="relogio">--:--:--</span>
-        <span class="hud-sep">/</span>
-        <span class="hud-item">seq <span id="seq">____</span></span>
-      </span>
-      <div class="idioma" role="group" data-i18n-aria="lang.aria" aria-label="Language">
-        <button type="button" class="idioma-opcao" data-lang="en" aria-pressed="true" lang="en">en</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" class="idioma-opcao" data-lang="pt" aria-pressed="false" lang="pt-BR">pt</button>
-      </div>
+  <header class="header" data-tone="field" data-over="hero">
+    <a class="brand" href="#top">wired layer co.</a>
+    <nav class="nav" data-i18n-aria="nav.aria" aria-label="sections">
+      <a href="#method" data-i18n="nav.method">method</a>
+      <a href="#standard" data-i18n="nav.standard">standard</a>
+      <a href="#manifesto" data-i18n="nav.manifesto">manifesto</a>
+      <a href="#contact" data-i18n="nav.contact">contact</a>
+    </nav>
+    <button type="button" class="menu-open" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">menu</button>
+    <div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="language">
+      <button type="button" class="lang-option" data-lang="en" aria-pressed="true" lang="en">en</button>
+      <button type="button" class="lang-option" data-lang="pt" aria-pressed="false" lang="pt-BR">pt</button>
     </div>
   </header>
 
-  <main id="conteudo">
+  <dialog class="menu" id="menu" data-i18n-aria="nav.aria" aria-label="sections">
+    <button type="button" class="menu-close" id="menu-close" data-i18n="nav.close">close</button>
+    <nav class="menu-nav" data-i18n-aria="nav.aria" aria-label="sections">
+      <a href="#method" data-i18n="nav.method">method</a>
+      <a href="#standard" data-i18n="nav.standard">standard</a>
+      <a href="#manifesto" data-i18n="nav.manifesto">manifesto</a>
+      <a href="#contact" data-i18n="nav.contact">contact</a>
+    </nav>
+  </dialog>
 
-    <section class="cartaz" id="topo-secao">
-      <canvas id="rede" aria-hidden="true"></canvas>
-      <div class="limite cartaz-grade">
-        <div class="cartaz-texto">
-          <p class="rotulo-linha">
-            <span class="rotulo">00</span>
-            <span class="kicker-jp">ワイアードレイヤー</span>
-            <span class="kicker-sep" aria-hidden="true">·</span>
-            <span class="rotulo" data-i18n="hero.kicker">layer 0 · network</span>
-          </p>
+  <main id="content">
 
-          <h1 class="cartaz-titulo"><span data-i18n="hero.palavra">wired</span> <b data-i18n="hero.oficio">layer co.</b></h1>
+    <!-- the poster: one picture, cut into five sheets -->
+    <div class="poster" id="poster">
 
-          <p class="tagline">present day, present time<span class="cursor" aria-hidden="true">▌</span></p>
-
-          <p class="cartaz-lead" data-i18n="hero.lead">
-            tools and custom software, built in layers. from the network to the
-            pixel: infrastructure, product, and finish in the same stack.
-          </p>
-
-          <div class="acoes">
-            <a class="btn btn-cheio" href="#processo">
-              <span data-i18n="hero.ctaPrimary">see the method</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a class="btn btn-vazio" href="mailto:luis@wired.rs">
-              <span data-i18n="hero.ctaSecondary">talk to wired layer co.</span>
-              <span aria-hidden="true">➚</span>
-            </a>
+      <section class="frame stage" aria-labelledby="hero-title">
+        <div class="scene" id="scene">
+          <div class="plane plane-sky"></div>
+          <div class="plane plane-type">
+            <div class="ground"></div>
+            <canvas class="pattern pattern-signal" width="0" height="0" aria-hidden="true"></canvas>
+            <h1 class="word word-first" id="hero-title"><span class="word-main">wired</span> <span class="word-rest">layer co.</span></h1>
+            <p class="word word-last" aria-hidden="true"><span class="word-rest" data-i18n="scene.one">one</span> <span class="word-main" data-i18n="scene.stack">stack</span></p>
           </div>
+          <div class="plane plane-architecture"><div class="art art-architecture"></div><canvas class="pattern pattern-system" width="0" height="0" aria-hidden="true"></canvas></div>
+          <div class="plane plane-figure"><div class="art art-figure"></div></div>
+          <div class="plane plane-surface"><canvas class="pattern pattern-surface" width="0" height="0" aria-hidden="true"></canvas><div class="grain"></div></div>
         </div>
 
-        <figure class="poster poster-hero">
-          <div class="poster-arte par" data-par="0.05">
-            <img src="assets/editorial-stairway.webp" alt="" width="1122" height="1402" fetchpriority="high">
+        <div class="wall-copy hero-copy" id="hero-copy">
+          <p class="hero-lead" data-i18n="hero.lead">tools and custom software, built in layers. from the network to the pixel, in the same stack.</p>
+          <p class="actions">
+            <a class="button" href="mailto:luis@wired.rs" data-i18n="cta.talk">talk to wired layer co.</a>
+            <a class="text-link" href="#method" data-i18n="hero.method">see the method</a>
+          </p>
+        </div>
+        <p class="wall-copy closing-copy" id="closing-copy" data-i18n="method.closing" aria-hidden="true">signal in. system built. surface out.</p>
+      </section>
+
+      <section class="method" id="method" aria-labelledby="method-title">
+        <div class="method-view">
+          <header class="method-intro" id="method-intro">
+            <h2 class="title" id="method-title" data-i18n-html="method.title">three acts, <b>one stack</b>.</h2>
+            <p class="body-text" data-i18n="method.lead">every build crosses the same three layers, in the same order.</p>
+          </header>
+
+          <!-- composed still for reduced motion and no javascript -->
+          <div class="still" aria-hidden="true">
+            <div class="frame"><div class="scene">
+              <div class="plane plane-sky"></div>
+              <div class="plane plane-type"><div class="ground"></div><div class="pattern pattern-signal"></div></div>
+              <div class="plane plane-architecture"><div class="pattern pattern-system"></div></div>
+              <div class="plane plane-figure"><div class="art art-figure"></div></div>
+              <div class="plane plane-surface"><div class="pattern pattern-surface"></div></div>
+            </div></div>
           </div>
-          <p class="poster-nota" data-i18n="hero.nota">from the network to the pixel.</p>
-          <p class="poster-pe"><span>wired.rs</span><span>2026</span></p>
-          <figcaption class="poster-topo"><span class="marca-selo pequeno" aria-hidden="true">w</span><span class="poster-marca">wired.rs</span></figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-trilho">
-        <div class="marquee-grupo">
-          <span data-i18n="marq.1">tools</span><i></i><span data-i18n="marq.2">custom software</span><i></i><span data-i18n="marq.3">infrastructure</span><i></i><span>present day, present time</span><i></i>
+          <div class="acts">
+            <article class="act" data-sheet="type">
+              <h3 class="act-title" data-i18n-html="method.signal.title">the <b>signal</b></h3>
+              <p class="body-text" data-i18n="method.signal.text">listen before you build: the problem, the constraints, the people.</p>
+            </article>
+            <article class="act" data-sheet="architecture">
+              <h3 class="act-title" data-i18n-html="method.system.title">the <b>system</b></h3>
+              <p class="body-text" data-i18n="method.system.text">architecture first: infrastructure, data, and the tool itself.</p>
+            </article>
+            <article class="act" data-sheet="surface">
+              <h3 class="act-title" data-i18n-html="method.surface.title">the <b>surface</b></h3>
+              <p class="body-text" data-i18n="method.surface.text">finish last: interface, motion, and the print-quality detail.</p>
+            </article>
+          </div>
+          <p class="method-closing" data-i18n="method.closing">signal in. system built. surface out.</p>
+          <span class="leader" id="leader" aria-hidden="true"></span>
         </div>
-        <div class="marquee-grupo">
-          <span data-i18n="marq.1">tools</span><i></i><span data-i18n="marq.2">custom software</span><i></i><span data-i18n="marq.3">infrastructure</span><i></i><span>present day, present time</span><i></i>
-        </div>
-      </div>
+      </section>
     </div>
 
-    <section class="folha" id="processo">
-      <div class="limite">
-        <header class="folha-topo">
-          <p class="rotulo-linha"><span class="rotulo">01</span><span class="rotulo" data-i18n="processo.rotulo">the method</span></p>
-          <h2 class="titulo" data-i18n-html="processo.titulo">three acts, <b>one stack</b>.</h2>
-          <p class="secao-desc" data-i18n="processo.desc">every build crosses the same three layers, in the same order.</p>
-        </header>
-
-        <div class="atos">
-          <article class="ato">
-            <p class="ato-idx" aria-hidden="true">i</p>
-            <h3 class="ato-titulo" data-i18n-html="processo.a1.titulo">the <b>signal</b></h3>
-            <p class="ato-texto" data-i18n="processo.a1.texto">listen before you build: the problem, the constraints, the people.</p>
-          </article>
-
-          <article class="ato">
-            <p class="ato-idx" aria-hidden="true">ii</p>
-            <h3 class="ato-titulo" data-i18n-html="processo.a2.titulo">the <b>system</b></h3>
-            <p class="ato-texto" data-i18n="processo.a2.texto">architecture first: infrastructure, data, and the tool itself.</p>
-          </article>
-
-          <article class="ato">
-            <p class="ato-idx" aria-hidden="true">iii</p>
-            <h3 class="ato-titulo" data-i18n-html="processo.a3.titulo">the <b>surface</b></h3>
-            <p class="ato-texto" data-i18n="processo.a3.texto">finish last: interface, motion, and the print-quality detail.</p>
-          </article>
+    <section class="standard" id="standard-section" aria-labelledby="standard-title">
+      <!-- lands where the pile is closed and the title stands clear -->
+      <span class="standard-anchor" id="standard"></span>
+      <div class="standard-view">
+        <div class="standard-copy">
+          <h2 class="title" id="standard-title" data-i18n-html="standard.title">every tool, <b>same standard</b>.</h2>
+          <p class="body-text" data-i18n="standard.lead">different jobs, same discipline: fast, simple, and built to last.</p>
+          <p class="standard-closing" id="standard-closing" data-i18n="standard.closing">one standard. every layer.</p>
         </div>
-
-        <p class="fecho fecho-dir" data-i18n="processo.fecho">signal in. system built. surface out.</p>
+        <div class="prints" id="prints" role="img" data-i18n-aria="standard.image" aria-label="Fifteen black and white studies of spherical industrial tanks, laid over each other until they become one.">
+          <img class="prints-average" src="assets/average.webp" alt="" width="568" height="636" loading="lazy" decoding="async">
+          <img class="prints-grid" src="assets/tanks.webp" alt="" width="1420" height="954" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
 
-    <section class="folha folha-papel" id="formato">
-      <div class="limite">
-        <header class="folha-topo">
-          <p class="rotulo-linha"><span class="rotulo">02</span><span class="rotulo" data-i18n="formato.rotulo">the standard</span></p>
-          <h2 class="titulo" data-i18n-html="formato.titulo">every tool, <b>same standard</b>.</h2>
-          <p class="secao-desc" data-i18n="formato.desc">different jobs, same discipline: fast, simple, and built to last.</p>
-        </header>
-
-        <figure class="grade">
-          <img src="assets/editorial-industry.webp" alt="Fifteen black and white architectural studies of spherical industrial tanks, arranged in five columns and three rows." data-i18n-alt="formato.imagem" width="1536" height="1024" loading="lazy" decoding="async">
+    <section class="manifesto" id="manifesto" aria-labelledby="manifesto-quote">
+      <div class="plaza" id="plaza">
+        <figure class="quote" id="quote">
+          <blockquote id="manifesto-quote" data-i18n-html="manifesto.quote"><span>“be aware that you are</span> <b>connected.”</b></blockquote>
         </figure>
-
-        <p class="fecho fecho-dir" data-i18n="formato.fecho">one standard. every layer.</p>
+        <div class="plaza-art" aria-hidden="true"></div>
+      </div>
+      <div class="statement">
+        <p class="quote-source"><span class="ja" lang="ja">ワイアードより愛をこめて</span><span>chiaki j. konaka, <cite>serial experiments lain</cite></span></p>
+        <p class="statement-text" data-i18n-html="manifesto.text">wired layer co. builds software end to end: network, servers, apis, interfaces, and product. every project is a stack, and every layer has to stand on its own for the whole to work. <b>the whole stands on its layers.</b></p>
       </div>
     </section>
 
-    <section class="folha folha-campo manifesto" id="manifesto">
-      <div class="campo-arte par" data-par="0.04" aria-hidden="true">
-        <img src="assets/editorial-plaza.webp" alt="" width="1672" height="941" loading="lazy">
-      </div>
-      <div class="limite">
-        <p class="rotulo-linha"><span class="rotulo">03</span><span class="rotulo" data-i18n="manifesto.rotulo">manifesto</span></p>
-        <p class="manifesto-jp">ワイアードより愛をこめて</p>
-        <blockquote class="citacao" data-i18n-html="manifesto.citacao">“be aware that you are <b>connected</b>.”</blockquote>
-        <p class="citacao-fonte">chiaki j. konaka · serial experiments lain</p>
-        <p class="manifesto-texto" data-i18n="manifesto.text">
-          wired layer co. builds software end to end: network, servers, apis,
-          interfaces, and product. every project is a stack, and every layer has
-          to stand on its own for the whole to work.
-        </p>
-        <p class="fecho fecho-claro" data-i18n="manifesto.fecho">the whole stands on its layers.</p>
-      </div>
-    </section>
-
-    <section class="folha folha-papel folha-fim" id="contato">
-      <div class="fim-arte par" data-par="0.03" aria-hidden="true">
-        <img src="assets/editorial-scaffolding.webp" alt="" width="1122" height="1402" loading="lazy">
-      </div>
-      <div class="limite">
-        <p class="rotulo-linha"><span class="rotulo">04</span><span class="rotulo" data-i18n="contato.rotulo">contact</span></p>
-        <h2 class="titulo titulo-grande" data-i18n-html="contato.titulo">have a layer <b>in mind</b>?</h2>
-        <div class="acoes acoes-esq">
-          <a class="btn btn-cheio" href="mailto:luis@wired.rs">
-            <span data-i18n="hero.ctaSecondary">talk to wired layer co.</span>
-            <span aria-hidden="true">➚</span>
-          </a>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact-title" id="contact-title" data-i18n-html="contact.title">have a layer <b>in mind</b>?</h2>
+      <div class="contact-row">
+        <a class="button" href="mailto:luis@wired.rs" data-i18n="cta.talk">talk to wired layer co.</a>
+        <!-- the walker's own outline, projected on the ground by a low sun -->
+        <div class="walker" id="walker" aria-hidden="true">
+          <svg class="shadow shadow-wide" viewBox="0 0 1000 192"><path d="M3 1.8L0 2.8L0 3.3L0 3.7L38 12L95 22L99 23.5L106 25L108 26.8L110 29.1L116 32.3L123 34.4L127 35.2L131 35.7L137 35.8L260 61.8L321 72.7L354 78L390 83.2L573 116L720 144.4L801 159.5L860 170L875 172.8L887 175.6L949 187L989 194.9L998 195.7L1004 195.3L1009 194.3L1011 193.6L1012 192.9L1012 192.1L1012 191.3L1011 190.5L1007 189.3L967 181.5L920 173.1L905 170.3L893 167.5L849 159.4L744 138.2L635 116.7L431 75.1L385 64.5L310 49.5L183 27.3L174 24.4L171 23.7L156 22.2L125 20.7L119 19.5L114 17.7L80 11.8L59 7L35 3L20 0.2L17 0L12 0.2z"/></svg>
+          <svg class="shadow shadow-tall" viewBox="0 0 1000 505"><path d="M2 4.1L0 6.5L1 7.7L31 26.7L73 46.7L91 53.4L90 56.2L91 57.5L95 60.3L86 67L84 74.2L90 81.9L98 85.7L130 106.6L207 152.7L272 181.3L317 198.7L352 210.3L419 241.8L470 263.5L493 274.8L545 297.7L566 309.8L580 315.6L600 328.1L687 372.9L768 413.6L835 441.9L848 448.7L857 456.8L889 471.9L925 487.4L936 495.2L961 508.5L978 512.7L994 513.6L1017 511.6L1022 510.2L1029 506.5L1030 504.5L1026 500.6L1000 487.5L989 479.7L936 456.9L921 450L912 442.1L882 427.5L864 420.3L765 364.5L661 307.3L599 271.2L567 254L529 231.4L471 199.3L449 183.1L433 172.7L360 134L226 74.1L210 65.7L188 60.3L145 54.7L142 52.9L143 49.5L142 48.3L120 39.6L105 32.2L95 24.8L86 19.7L60 9.2L47 1.9L40 0.4L25 0L9 1.9z"/></svg>
+          <img src="assets/figure.webp" alt="" width="163" height="558" loading="lazy">
         </div>
-        <p class="fecho" data-i18n="contato.fecho">you are connected.</p>
+        <p class="contact-end"><button type="button" class="connected" id="connected" data-i18n="contact.connected">you are connected.</button></p>
       </div>
     </section>
   </main>
 
-  <footer class="rodape">
-    <div class="limite rodape-linha">
-      <p class="rodape-marca">
-        <span class="marca-selo pequeno" aria-hidden="true">w</span>
-        <a href="https://portfolio.wired.rs/" target="_blank" rel="noopener">wired layer co.</a>
-      </p>
-      <p class="rodape-meta">curitiba · brasil</p>
-      <p class="rodape-meta">
-        <a href="mailto:luis&#64;wired.rs" data-email="luis&#64;wired.rs">luis&#64;wired.rs</a>
-      </p>
-    </div>
-    <p class="rodape-frase"><span aria-hidden="true">←</span> <span data-i18n="footer.connected">you are connected</span> <span aria-hidden="true">→</span></p>
-    <p class="rodape-credito" data-i18n="footer.credito">art direction: wired layer co. · ai-generated imagery</p>
+  <footer class="footer">
+    <p class="footer-brand"><a href="https://portfolio.wired.rs/" target="_blank" rel="noopener">wired layer co.</a><span class="ja" lang="ja">ワイアードレイヤー</span></p>
+    <p class="footer-contact"><a href="mailto:luis&#64;wired.rs" data-email="luis&#64;wired.rs">luis&#64;wired.rs</a><span>curitiba, brasil</span></p>
+    <p class="footer-line"><span lang="en">present day, present time.</span><span data-i18n="footer.credit">art direction: wired layer co. ai-generated imagery.</span></p>
   </footer>
 
-  <!-- protocolo 7 · camada oculta -->
-  <div class="protocolo" id="protocolo" role="dialog" aria-modal="true" aria-labelledby="protocolo-titulo" hidden>
-    <div class="protocolo-conteudo">
-      <p class="protocolo-kicker">wireframe · layer ∞</p>
-      <h2 class="protocolo-titulo" id="protocolo-titulo" data-text="protocol 7">protocol 7</h2>
-      <p class="protocolo-frase" data-i18n="protocolo.frase">close the world. open the next.</p>
-      <p class="protocolo-sub" data-i18n="protocolo.sub">you are not alone. you are part of the wired.</p>
-      <p class="protocolo-dica" data-i18n="protocolo.dica">press esc to return to reality.</p>
+  <!-- protocol 7: the hidden layer -->
+  <div class="protocol" id="protocol" role="dialog" aria-modal="true" aria-labelledby="protocol-title" aria-describedby="protocol-text" hidden>
+    <div class="protocol-copy">
+      <h2 class="protocol-title" id="protocol-title" tabindex="-1">protocol <b>7</b></h2>
+      <div class="protocol-body">
+        <p id="protocol-text"><span data-i18n="protocol.line">close the world. open the next.</span> <span data-i18n="protocol.sub">you are not alone. you are part of the wired.</span></p>
+        <button type="button" class="text-link" id="protocol-close" data-i18n="protocol.close">press esc to return to reality.</button>
+      </div>
     </div>
   </div>
 
-  <script src="i18n.js?v=7"></script>
-  <script src="script.js?v=6"></script>
+  <script src="js/i18n.js?v=13"></script>
+  <script src="js/core.js?v=13"></script>
+  <script src="js/protocol.js?v=13"></script>
+  <script src="js/patterns.js?v=13"></script>
+  <script src="js/poster.js?v=13"></script>
+  <script src="js/sections.js?v=13"></script>
+  <script src="js/header.js?v=13"></script>
 </body>
 </html>

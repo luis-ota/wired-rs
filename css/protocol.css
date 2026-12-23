@@ -1,0 +1,31 @@
+/* ---------- 10. protocol 7 ---------- */
+.protocol[hidden] { display: none; }
+.protocol {
+  position: fixed; inset: 0; z-index: 80; overflow: hidden; cursor: pointer;
+  background: var(--ink); color: var(--paper);
+  animation: next-world 700ms var(--ease) both;
+}
+@keyframes next-world { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0); } }
+.engraving { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the text keeps its own margin; the lines are drawn around it, never under it */
+.protocol-copy {
+  position: absolute; inset: clamp(24px, 6vh, 64px) var(--margin);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  pointer-events: none;
+}
+.protocol-title { font-size: clamp(3rem, 7vw, 8rem); font-weight: 250; line-height: 0.92; letter-spacing: -0.06em; white-space: nowrap; }
+.protocol-title:focus, .protocol-title:focus-visible { outline: none; }
+.protocol-body { display: grid; gap: 1.2rem; justify-items: start; max-width: min(24em, 100%); line-height: 1.4; }
+.protocol-body p span { display: block; text-wrap: balance; }
+.protocol-body p span:first-child { font-weight: 800; letter-spacing: -0.02em; }
+.protocol-body button { pointer-events: auto; text-align: left; }
+@media (min-aspect-ratio: 1/1) {
+  .protocol-title { white-space: normal; max-width: min-content; }
+  .protocol-body { max-width: min(19em, 30vw); }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .protocol-title { font-size: 3rem; }
+  .protocol-body { font-size: 0.85rem; gap: 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .protocol { animation: none; } }
